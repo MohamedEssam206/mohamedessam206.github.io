@@ -516,6 +516,16 @@ strong { color: var(--color-fg); font-weight: var(--weight-semibold); }
 .project-link:hover { color: var(--color-accent-text); }
 .project-link .icon { width: 15px; height: 15px; }
 
+.project-domain {
+  display: inline-flex; align-items: center; gap: var(--space-1); align-self: flex-start;
+  margin-top: calc(var(--space-2) * -1);
+  font-size: var(--text-sm); color: var(--color-accent-text);
+  border-bottom: 1px solid transparent; direction: ltr;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+.project-domain:hover { border-bottom-color: currentColor; }
+.project-domain .icon { width: 14px; height: 14px; }
+
 .project-actions {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
   margin-top: var(--space-3); padding-top: var(--space-4);

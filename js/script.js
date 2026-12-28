@@ -462,17 +462,20 @@ function buildProjectCard(p, featured) {
   card.className = "card card-interactive project-card" + (featured ? " is-featured" : "");
 
   const hasGallery = Array.isArray(p.images) && p.images.length > 0;
+  const domain = p.link ? new URL(p.link).host.toLowerCase() : "";
+  const chromeUrl = domain || (hasGallery ? p.images[0].path.split("/")[0] : "");
+  const chrome = `<span class="mockup-chrome"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>${chromeUrl ? `<span class="mockup-url mono">${chromeUrl}</span>` : ""}</span>`;
   const cover = hasGallery
     ? `<button type="button" class="project-cover" aria-label="${t("view_shots")}: ${p.title}">
          <span class="mockup-frame">
-           <span class="mockup-chrome"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span></span>
+           ${chrome}
            <img src="${p.images[0].src}" alt="" loading="lazy" decoding="async" width="1366" height="854">
          </span>
          <span class="gallery-badge">${ICON_IMAGES}${p.images.length}</span>
        </button>`
     : `<div class="project-cover" aria-hidden="true">
          <span class="mockup-frame">
-           <span class="mockup-chrome"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span></span>
+           ${chrome}
            <span class="project-cover-empty">${p.title}</span>
          </span>
        </div>`;
@@ -488,6 +491,7 @@ function buildProjectCard(p, featured) {
     <div class="project-body">
       ${featured ? `<span class="badge badge-accent">${t("featured")}</span>` : ""}
       <h3>${p.title}</h3>
+      ${domain ? `<a class="project-domain mono" href="${p.link}" target="_blank" rel="noopener noreferrer">${domain}${ICON_EXTERNAL}</a>` : ""}
       <p>${currentLang === "ar" ? p.descAr : p.descEn}</p>
       <div class="project-tags">${p.tags.map(tag => `<span class="chip chip-sm">${tag}</span>`).join("")}</div>
       <div class="project-actions">${actions}</div>
