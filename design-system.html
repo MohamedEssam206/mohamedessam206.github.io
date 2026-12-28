@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal design system — Mohamed Essam</title>
+<meta name="robots" content="noindex">
+<script>
+  (function () {
+    var theme = "dark";
+    try { theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) {}
+    document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Style-guide-only layout helpers */
+  .ds-grid { display: grid; gap: var(--space-4); }
+  .ds-cols-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .ds-cols-swatch { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .ds-swatch { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+  .ds-swatch-chip { height: 72px; border-bottom: 1px solid var(--color-border); }
+  .ds-swatch-meta { padding: var(--space-3); display: flex; flex-direction: column; gap: 2px; }
+  .ds-swatch-meta b { font-size: var(--text-sm); font-weight: var(--weight-medium); }
+  .ds-swatch-meta code { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-fg-subtle); }
+  .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .ds-type-row { display: grid; grid-template-columns: 140px 1fr; gap: var(--space-6); align-items: baseline; padding-block: var(--space-4); border-bottom: 1px solid var(--color-border); }
+  .ds-type-row code { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-fg-subtle); }
+  .ds-space { display: flex; align-items: center; gap: var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-fg-muted); }
+  .ds-space i { display: block; height: 12px; background: var(--color-accent); border-radius: 2px; }
+  .ds-radius { width: 88px; height: 88px; background: var(--color-surface-2); border: 1px solid var(--color-border-strong); display: grid; place-items: end start; padding: var(--space-2); font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--color-fg-subtle); }
+  .ds-shadow { height: 96px; border-radius: var(--radius-lg); background: var(--color-surface); border: 1px solid var(--color-border); display: grid; place-items: center; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-fg-muted); }
+  .ds-intro { max-width: 70ch; color: var(--color-fg-muted); font-size: var(--text-md); margin-top: var(--space-4); }
+  .ds-sub { font-size: var(--text-lg); margin: var(--space-10) 0 var(--space-4); }
+  @media (max-width: 560px) { .ds-type-row { grid-template-columns: 1fr; gap: var(--space-2); } }
+</style>
+</head>
+<body>
+
+<header class="nav-wrap scrolled">
+  <nav class="nav container" aria-label="Design system">
+    <a href="index.html" class="logo"><span class="logo-mark">ME</span><span class="logo-text">Signal DS</span></a>
+    <div class="nav-right">
+      <a href="index.html" class="btn btn-ghost btn-sm">← Portfolio</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="badge badge-live"><span class="dot-pulse" aria-hidden="true"></span>v1.0 · tokens → components → pages</span>
+      <h1 class="display" style="margin-top: var(--space-6)">Signal</h1>
+      <p class="ds-intro">The design system behind this portfolio. Graphite neutrals, one electric-lime signal colour,
+        Geist + Geist Mono (IBM Plex Sans Arabic for RTL), a 4px spacing grid, and fluid type.
+        Three token layers: <strong>primitives</strong> → <strong>semantic</strong> → <strong>components</strong>.
+        Components never read primitives directly, so the light and dark themes are just a semantic remap.</p>
+    </div>
+  </section>
+
+  <!-- COLOR -->
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <header class="section-head"><span class="section-index">01</span><h2 class="section-title">Color</h2></header>
+
+      <h3 class="ds-sub">Semantic: surfaces &amp; text</h3>
+      <div class="ds-grid ds-cols-swatch" data-swatches="--color-bg,--color-bg-subtle,--color-surface,--color-surface-2,--color-surface-3,--color-border,--color-border-strong,--color-fg,--color-fg-muted,--color-fg-subtle"></div>
+
+      <h3 class="ds-sub">Semantic: accent</h3>
+      <div class="ds-grid ds-cols-swatch" data-swatches="--color-accent,--color-accent-hover,--color-accent-text,--color-accent-soft,--color-accent-border,--color-focus"></div>
+
+      <h3 class="ds-sub">Primitives: signal lime</h3>
+      <div class="ds-grid ds-cols-swatch" data-swatches="--lime-200,--lime-300,--lime-400,--lime-500,--lime-600,--lime-700,--lime-800"></div>
+
+      <h3 class="ds-sub">Primitives: graphite</h3>
+      <div class="ds-grid ds-cols-swatch" data-swatches="--gray-0,--gray-50,--gray-100,--gray-200,--gray-300,--gray-400,--gray-500,--gray-600,--gray-700,--gray-800,--gray-900,--gray-950"></div>
+    </div>
+  </section>
+
+  <!-- TYPE -->
+  <section class="section">
+    <div class="container">
+      <header class="section-head"><span class="section-index">02</span><h2 class="section-title">Typography</h2></header>
+      <div class="ds-type-row"><code>--text-3xl · display</code><span style="font-size:var(--text-3xl);font-weight:600;letter-spacing:var(--tracking-tight);line-height:var(--leading-tight)">Ship it.</span></div>
+      <div class="ds-type-row"><code>--text-2xl · h2</code><span style="font-size:var(--text-2xl);font-weight:600;letter-spacing:var(--tracking-tight)">Section title</span></div>
+      <div class="ds-type-row"><code>--text-xl · h3 featured</code><span style="font-size:var(--text-xl);font-weight:600">Featured project title</span></div>
+      <div class="ds-type-row"><code>--text-lg · card title</code><span style="font-size:var(--text-lg);font-weight:600">Card title</span></div>
+      <div class="ds-type-row"><code>--text-md · lead</code><span style="font-size:var(--text-md);color:var(--color-fg-muted)">Lead paragraph that introduces a section.</span></div>
+      <div class="ds-type-row"><code>--text-base · body</code><span>Body text: real-time dispatch over WebSockets, queued jobs, signed webhooks.</span></div>
+      <div class="ds-type-row"><code>--text-sm · secondary</code><span style="font-size:var(--text-sm);color:var(--color-fg-muted)">Secondary text for descriptions and meta.</span></div>
+      <div class="ds-type-row"><code>--font-mono · label</code><span class="card-label" style="margin:0">Mono label · 01 / 07</span></div>
+      <div class="ds-type-row"><code>--font-arabic · RTL</code><span lang="ar" dir="rtl" style="font-family:var(--font-arabic);font-size:var(--text-xl);font-weight:600">مهندس برمجيات Full-Stack</span></div>
+    </div>
+  </section>
+
+  <!-- SPACING / RADIUS / ELEVATION -->
+  <section class="section">
+    <div class="container">
+      <header class="section-head"><span class="section-index">03</span><h2 class="section-title">Space, radius &amp; elevation</h2></header>
+      <div class="ds-grid ds-cols-2">
+        <div class="ds-grid" style="gap: var(--space-3)" id="spaceScale"></div>
+        <div>
+          <div class="ds-row">
+            <div class="ds-radius" style="border-radius:var(--radius-xs)">xs · 4</div>
+            <div class="ds-radius" style="border-radius:var(--radius-sm)">sm · 8</div>
+            <div class="ds-radius" style="border-radius:var(--radius-md)">md · 12</div>
+            <div class="ds-radius" style="border-radius:var(--radius-lg)">lg · 16</div>
+            <div class="ds-radius" style="border-radius:var(--radius-xl)">xl · 24</div>
+          </div>
+          <div class="ds-grid ds-cols-2" style="margin-top: var(--space-6)">
+            <div class="ds-shadow" style="box-shadow:var(--shadow-sm)">--shadow-sm</div>
+            <div class="ds-shadow" style="box-shadow:var(--shadow-md)">--shadow-md</div>
+            <div class="ds-shadow" style="box-shadow:var(--shadow-lg)">--shadow-lg</div>
+            <div class="ds-shadow" style="box-shadow:var(--shadow-glow)">--shadow-glow</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section class="section">
+    <div class="container">
+      <header class="section-head"><span class="section-index">04</span><h2 class="section-title">Components</h2></header>
+
+      <h3 class="ds-sub">Buttons · <code class="mono" style="font-size:var(--text-sm);color:var(--color-fg-subtle)">.btn .btn-{primary|secondary|ghost} .btn-{sm|lg}</code></h3>
+      <div class="ds-row">
+        <a class="btn btn-primary btn-lg" href="#">Primary large <svg class="icon btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-primary" href="#">Primary</a>
+        <a class="btn btn-secondary" href="#">Secondary</a>
+        <a class="btn btn-ghost" href="#">Ghost</a>
+        <a class="btn btn-primary btn-sm" href="#">Small</a>
+        <button class="icon-btn" type="button" aria-label="Icon button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+
+      <h3 class="ds-sub">Badges &amp; chips</h3>
+      <div class="ds-row">
+        <span class="badge badge-live"><span class="dot-pulse" aria-hidden="true"></span>Available for work</span>
+        <span class="badge badge-accent">Featured</span>
+        <span class="badge">Neutral</span>
+        <span class="chip">Laravel</span><span class="chip">Vue.js</span>
+        <span class="chip chip-sm">Reverb</span><span class="chip chip-sm">MyFatoorah</span>
+      </div>
+
+      <h3 class="ds-sub">Filters · <code class="mono" style="font-size:var(--text-sm);color:var(--color-fg-subtle)">.filter-btn.active</code></h3>
+      <div class="project-filters">
+        <button type="button" class="filter-btn active" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" aria-pressed="false">Laravel<span class="filter-count">11</span></button>
+        <button type="button" class="filter-btn" aria-pressed="false">NestJS<span class="filter-count">1</span></button>
+      </div>
+
+      <h3 class="ds-sub">Cards</h3>
+      <div class="ds-grid ds-cols-2">
+        <article class="card service-card">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
+          <h3>Service card</h3>
+          <p>Icon tile, title and supporting copy. <code class="mono">.card.service-card</code></p>
+        </article>
+        <div class="card">
+          <h3 class="card-label">Card label</h3>
+          <ul class="check-list">
+            <li>Check list item using accent marker</li>
+            <li>Logical properties, so it mirrors in RTL</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="ds-sub">Stats</h3>
+      <dl class="stats-row" style="margin-top:0">
+        <div class="stat"><dt class="stat-label">Projects</dt><dd class="stat-num">14</dd></div>
+        <div class="stat"><dt class="stat-label">Modules</dt><dd class="stat-num">40</dd></div>
+        <div class="stat"><dt class="stat-label">Tests</dt><dd class="stat-num">150+</dd></div>
+        <div class="stat"><dt class="stat-label">Gateways</dt><dd class="stat-num">7+</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="section">
+    <div class="container">
+      <header class="section-head"><span class="section-index">05</span><h2 class="section-title">Principles</h2></header>
+      <div class="ds-grid ds-cols-2">
+        <div class="card"><h3 class="card-label">One signal</h3><p style="color:var(--color-fg-muted)">Lime marks only what matters: the primary action, live status, and the current item. Everything else is graphite.</p></div>
+        <div class="card"><h3 class="card-label">Engineered, not decorated</h3><p style="color:var(--color-fg-muted)">Mono labels, a blueprint grid and browser frames speak the language of the work instead of generic gradients.</p></div>
+        <div class="card"><h3 class="card-label">Bidirectional by default</h3><p style="color:var(--color-fg-muted)">Logical CSS properties (<code class="mono">inline-start</code>) mean Arabic RTL works without one-off overrides.</p></div>
+        <div class="card"><h3 class="card-label">Accessible motion</h3><p style="color:var(--color-fg-muted)">Visible focus rings, AA contrast in both themes, and every animation turned off under <code class="mono">prefers-reduced-motion</code>.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container footer-inner"><p>Signal design system · Mohamed Essam</p><a class="footer-link mono" href="DESIGN-SYSTEM.md">DESIGN-SYSTEM.md</a></div></footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      paintSwatchValues();
+    });
+
+    // Build swatches from token names (values read live, so they follow the theme)
+    document.querySelectorAll("[data-swatches]").forEach(function (wrap) {
+      wrap.getAttribute("data-swatches").split(",").forEach(function (name) {
+        var el = document.createElement("div");
+        el.className = "ds-swatch";
+        el.innerHTML = '<div class="ds-swatch-chip"></div><div class="ds-swatch-meta"><b></b><code></code></div>';
+        el.querySelector(".ds-swatch-chip").style.background = "var(" + name + ")";
+        el.querySelector("b").textContent = name.replace("--", "");
+        el.dataset.token = name;
+        wrap.appendChild(el);
+      });
+    });
+    function paintSwatchValues() {
+      var cs = getComputedStyle(root);
+      document.querySelectorAll(".ds-swatch").forEach(function (el) {
+        el.querySelector("code").textContent = cs.getPropertyValue(el.dataset.token).trim();
+      });
+    }
+    paintSwatchValues();
+
+    var scale = [["1", 4], ["2", 8], ["3", 12], ["4", 16], ["6", 24], ["8", 32], ["12", 48], ["16", 64], ["24", 96]];
+    var spaceWrap = document.getElementById("spaceScale");
+    scale.forEach(function (s) {
+      var row = document.createElement("div");
+      row.className = "ds-space";
+      row.innerHTML = '<span style="width:84px">--space-' + s[0] + '</span><i style="width:' + s[1] * 2 + 'px"></i><span>' + s[1] + 'px</span>';
+      spaceWrap.appendChild(row);
+    });
+  })();
+</script>
+</body>
+</html>

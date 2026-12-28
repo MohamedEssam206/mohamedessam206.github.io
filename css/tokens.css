@@ -1,0 +1,207 @@
+/* ==========================================================================
+   DESIGN TOKENS — "Signal" design system
+   Layer 1: primitives (raw values, never used directly by components)
+   Layer 2: semantic   (meaning-based, switched per theme)
+   Components in style.css consume ONLY semantic tokens.
+   Docs: DESIGN-SYSTEM.md · Live reference: design-system.html
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. PRIMITIVES ---------- */
+
+  /* Neutral ramp (slightly cool graphite) */
+  --gray-0:    #ffffff;
+  --gray-25:   #fafafa;
+  --gray-50:   #f4f4f5;
+  --gray-100:  #e9e9ec;
+  --gray-200:  #d9d9de;
+  --gray-300:  #b9b9c1;
+  --gray-400:  #8e8e98;
+  --gray-500:  #6b6b75;
+  --gray-600:  #4c4c55;
+  --gray-700:  #2e2e34;
+  --gray-800:  #1c1c20;
+  --gray-850:  #151518;
+  --gray-900:  #0f0f11;
+  --gray-950:  #09090a;
+
+  /* Signal (brand accent — electric lime) */
+  --lime-200:  #e4fbab;
+  --lime-300:  #d4f77c;
+  --lime-400:  #c3f04f;
+  --lime-500:  #a6d62d;
+  --lime-600:  #7fa81c;
+  --lime-700:  #5b7a14;
+  --lime-800:  #3f5410;
+
+  /* Support hues (status only) */
+  --red-500:   #ef4444;
+  --amber-500: #f59e0b;
+  --green-500: #22c55e;
+  --blue-500:  #3b82f6;
+
+  /* Typography */
+  --font-sans:    "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:    "Geist Mono", "IBM Plex Sans Arabic", ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+  --font-arabic:  "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  /* Fluid type scale (min @375px → max @1280px), ratio ≈ 1.25 */
+  --text-2xs:  0.6875rem;                                  /* 11px — micro labels   */
+  --text-xs:   0.75rem;                                    /* 12px — meta, badges   */
+  --text-sm:   0.875rem;                                   /* 14px — secondary      */
+  --text-base: 1rem;                                       /* 16px — body           */
+  --text-md:   clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); /* 17–19 — lead          */
+  --text-lg:   clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem); /* 18–22 — card title    */
+  --text-xl:   clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);   /* 22–28 — sub-heading   */
+  --text-2xl:  clamp(1.875rem, 1.4rem + 2vw, 3rem);        /* 30–48 — section title */
+  --text-3xl:  clamp(2.75rem, 1.6rem + 5vw, 5.5rem);       /* 44–88 — display       */
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  --leading-tight:  1.05;
+  --leading-snug:   1.25;
+  --leading-normal: 1.6;
+
+  --tracking-tight:  -0.035em;
+  --tracking-snug:   -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.08em;
+
+  /* Spacing — 4px base */
+  --space-0:  0;
+  --space-1:  0.25rem;  /*  4 */
+  --space-2:  0.5rem;   /*  8 */
+  --space-3:  0.75rem;  /* 12 */
+  --space-4:  1rem;     /* 16 */
+  --space-5:  1.25rem;  /* 20 */
+  --space-6:  1.5rem;   /* 24 */
+  --space-8:  2rem;     /* 32 */
+  --space-10: 2.5rem;   /* 40 */
+  --space-12: 3rem;     /* 48 */
+  --space-16: 4rem;     /* 64 */
+  --space-20: 5rem;     /* 80 */
+  --space-24: 6rem;     /* 96 */
+  --space-section: clamp(4.5rem, 3rem + 6vw, 8rem);
+
+  /* Radii */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 999px;
+
+  /* Motion */
+  --duration-fast:   140ms;
+  --duration-base:   220ms;
+  --duration-slow:   480ms;
+  --duration-slower: 720ms;
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-pad: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --nav-height:    64px;
+
+  /* Z-index scale */
+  --z-base:     1;
+  --z-sticky:   100;
+  --z-floating: 200;
+  --z-overlay:  1000;
+
+  /* ---------- 2. SEMANTIC — DARK (default) ---------- */
+  color-scheme: dark;
+
+  --color-bg:            var(--gray-950);
+  --color-bg-subtle:     var(--gray-900);
+  --color-surface:       var(--gray-900);
+  --color-surface-2:     var(--gray-850);
+  --color-surface-3:     var(--gray-800);
+  --color-overlay:       rgb(9 9 10 / 0.92);
+  --color-nav:           rgb(9 9 10 / 0.72);
+
+  --color-border:        rgb(255 255 255 / 0.08);
+  --color-border-strong: rgb(255 255 255 / 0.16);
+  --color-grid:          rgb(255 255 255 / 0.035);
+
+  --color-fg:            #ededef;
+  --color-fg-muted:      var(--gray-400);
+  --color-fg-subtle:     #7c7c87;            /* 4.6:1 on surface (AA) */
+  --color-fg-inverse:    var(--gray-950);
+
+  --color-accent:        var(--lime-400);   /* fills, icons, highlights   */
+  --color-accent-hover:  var(--lime-300);
+  --color-accent-fg:     var(--gray-950);   /* text ON accent fills       */
+  --color-accent-text:   var(--lime-400);   /* accent used AS text        */
+  --color-accent-soft:   rgb(195 240 79 / 0.10);
+  --color-accent-border: rgb(195 240 79 / 0.32);
+
+  --color-success:       var(--green-500);
+  --color-focus:         var(--lime-400);
+
+  --shadow-sm:   0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md:   0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --shadow-lg:   0 30px 70px -25px rgb(0 0 0 / 0.8);
+  --shadow-glow: 0 0 0 1px var(--color-accent-border), 0 12px 40px -12px rgb(195 240 79 / 0.35);
+
+  --hero-glow:   radial-gradient(60% 50% at 70% 0%, rgb(195 240 79 / 0.10), transparent 70%);
+}
+
+/* ---------- 2b. SEMANTIC — LIGHT ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg:            var(--gray-25);
+  --color-bg-subtle:     var(--gray-50);
+  --color-surface:       var(--gray-0);
+  --color-surface-2:     var(--gray-50);
+  --color-surface-3:     var(--gray-100);
+  --color-overlay:       rgb(15 15 17 / 0.88);
+  --color-nav:           rgb(250 250 250 / 0.78);
+
+  --color-border:        rgb(15 15 17 / 0.09);
+  --color-border-strong: rgb(15 15 17 / 0.18);
+  --color-grid:          rgb(15 15 17 / 0.045);
+
+  --color-fg:            var(--gray-950);
+  --color-fg-muted:      var(--gray-600);
+  --color-fg-subtle:     var(--gray-500);
+  --color-fg-inverse:    var(--gray-0);
+
+  --color-accent:        var(--lime-400);
+  --color-accent-hover:  var(--lime-500);
+  --color-accent-fg:     var(--gray-950);
+  --color-accent-text:   #4e6a12;           /* ≥4.5:1 on bg and on accent-soft (AA) */
+  --color-accent-soft:   rgb(127 168 28 / 0.10);
+  --color-accent-border: rgb(91 122 20 / 0.30);
+
+  --color-focus:         var(--lime-700);
+
+  --shadow-sm:   0 1px 2px rgb(15 15 17 / 0.06);
+  --shadow-md:   0 8px 24px -10px rgb(15 15 17 / 0.14);
+  --shadow-lg:   0 30px 60px -25px rgb(15 15 17 / 0.25);
+  --shadow-glow: 0 0 0 1px var(--color-accent-border), 0 12px 40px -14px rgb(127 168 28 / 0.35);
+
+  --hero-glow:   radial-gradient(60% 50% at 70% 0%, rgb(166 214 45 / 0.18), transparent 70%);
+}
+
+/* Arabic uses its own family and no negative tracking (breaks joined letters) */
+:root[lang="ar"] {
+  --font-sans: var(--font-arabic);
+  --tracking-tight: 0;
+  --tracking-snug: 0;
+  --tracking-wide: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+  }
+}

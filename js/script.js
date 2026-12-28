@@ -16,6 +16,32 @@ const projects = [
     ]
   },
   {
+    title: "KeyGo",
+    tags: ["Laravel 13", "Inertia + Vue 3", "Reverb", "MyFatoorah", "40 Modules"],
+    stack: ["Laravel", "Vue.js", "WebSockets", "Firebase", "MySQL"],
+    descEn: "Airbnb-style holiday-rental platform for Saudi Arabia (chalets, villas, farms, apartments) with a guest app, a host app, a public multilingual website and an Inertia/Vue 3 + TypeScript admin dashboard — all on one Laravel 13 backend of 40 modules (Controller → Service → Repository). Versioned REST API with per-app Sanctum abilities, real-time chat over Reverb, MyFatoorah payments with signed webhooks, refunds and auto-reconciliation, host wallets and payouts, ZATCA-style tax invoices with QR, hardened SMS OTP, FCM push, RBAC with audit log, and 150+ PHPUnit + Playwright tests.",
+    descAr: "منصة حجز إقامات سياحية في السعودية بأسلوب Airbnb (شاليهات، فلل، استراحات، مزارع، شقق) فيها تطبيق للضيف وتطبيق للمضيف وموقع عام متعدد اللغات ولوحة تحكم أدمن بـ Inertia وVue 3 وTypeScript — وكلهم على باك إند Laravel 13 واحد فيه 40 موديول (Controller ← Service ← Repository). REST API بإصدارات وصلاحيات Sanctum منفصلة لكل تطبيق، شات لحظي عبر Reverb، مدفوعات MyFatoorah بـ webhooks موقّعة واسترداد ومطابقة تلقائية، محافظ وتحويلات للمضيفين، فواتير ضريبية بـ QR، OTP محمي ضد الإساءة، إشعارات FCM، صلاحيات RBAC مع سجل تدقيق، وأكتر من 150 اختبار PHPUnit وPlaywright.",
+    link: null
+  },
+  {
+    title: "Qersh ERP",
+    tags: ["NestJS", "TypeScript", "Prisma", "Multi-tenant SaaS", "LLM Agent"],
+    stack: ["NestJS", "MySQL"],
+    descEn: "Multi-tenant SaaS ERP for companies, built on NestJS + TypeScript + Prisma (57 models, 25 feature modules): sales, purchases, inventory with batches and weighted-average costing, double-entry accounting with chart of accounts, cost centers and bank reconciliation, HR, attendance and payroll, and financial reports with Excel export. Includes plans & licensing, a platform-owner panel, a public demo company, and \"Laura\" — a built-in AI assistant with tool calling over accounting, inventory and HR data (OpenAI, Anthropic, Gemini). Deployed serverless on Vercel.",
+    descAr: "نظام ERP سحابي متعدد الشركات (Multi-tenant SaaS) مبني بـ NestJS وTypeScript وPrisma (57 موديل بيانات و25 موديول): مبيعات، مشتريات، مخزون بالدُفعات ومتوسط التكلفة المرجّح، محاسبة بالقيد المزدوج مع دليل حسابات ومراكز تكلفة وتسوية بنكية، موارد بشرية وحضور ورواتب، وتقارير مالية مع تصدير Excel. وفيه خطط وتراخيص، لوحة لصاحب المنصة، شركة ديمو عامة، و\"لورا\" — مساعد ذكاء اصطناعي جوه النظام بـ tool calling على بيانات المحاسبة والمخزون والـ HR (OpenAI وAnthropic وGemini). منشور serverless على Vercel.",
+    link: "https://mizan-erp-seven.vercel.app/",
+    images: [
+      { src: "assets/projects/erp/home.jpg", captionEn: "Company dashboard", captionAr: "لوحة تحكم الشركة", path: "mizan-erp-seven.vercel.app/admin/home" },
+      { src: "assets/projects/erp/sales.jpg", captionEn: "Sales invoices", captionAr: "فواتير المبيعات", path: "mizan-erp-seven.vercel.app/admin/sales" },
+      { src: "assets/projects/erp/purchases.jpg", captionEn: "Purchases", captionAr: "المشتريات", path: "mizan-erp-seven.vercel.app/admin/purchases" },
+      { src: "assets/projects/erp/stock.jpg", captionEn: "Inventory & stock movements", captionAr: "المخزون وحركة الأصناف", path: "mizan-erp-seven.vercel.app/admin/stock" },
+      { src: "assets/projects/erp/journal.jpg", captionEn: "Double-entry journal", captionAr: "قيود اليومية (القيد المزدوج)", path: "mizan-erp-seven.vercel.app/admin/journal" },
+      { src: "assets/projects/erp/bank.jpg", captionEn: "Bank reconciliation", captionAr: "التسوية البنكية", path: "mizan-erp-seven.vercel.app/admin/bank" },
+      { src: "assets/projects/erp/payroll.jpg", captionEn: "HR & payroll", captionAr: "الموارد البشرية والرواتب", path: "mizan-erp-seven.vercel.app/admin/payroll" },
+      { src: "assets/projects/erp/report.jpg", captionEn: "Financial reports", captionAr: "التقارير المالية", path: "mizan-erp-seven.vercel.app/admin/reports" }
+    ]
+  },
+  {
     title: "Fixer",
     tags: ["Laravel 12", "Passport", "Reverb", "Stripe", "LLM Agent"],
     stack: ["Laravel", "WebSockets", "Firebase", "MySQL"],
@@ -216,7 +242,7 @@ const projects = [
 // ---- i18n ----
 const translations = {
   en: {
-    nav_home: "Home", nav_about: "About", nav_services: "Services", nav_experience: "Experience",
+    nav_about: "About", nav_services: "Services", nav_experience: "Experience",
     nav_skills: "Skills", nav_projects: "Projects", nav_education: "Education", nav_contact: "Contact",
     hero_available: "Available for Work",
     hero_eyebrow: "Hi, I'm",
@@ -226,7 +252,6 @@ const translations = {
         for booking, marketplace and on-demand service products used across mobile apps and dashboards.`,
     hero_cta_projects: "View Projects",
     hero_cta_contact: "Get In Touch",
-    hero_cv_aria: "Download CV",
     stat_projects: "Projects Delivered",
     stat_years: "Years Experience",
     stat_apps: "Mobile Apps Powered",
@@ -272,10 +297,20 @@ const translations = {
     contact_text: "Open to full-stack / backend opportunities with Laravel & Vue.js and interesting collaborations. Feel free to reach out.",
     footer_copy: "©",
     footer_text: "Mohamed Essam. Built with HTML, CSS & vanilla JS.",
-    view_project: "View Project →"
+    footer_ds: "Design system",
+    view_project: "Live site",
+    view_shots: "View project screenshots",
+    skip_link: "Skip to content",
+    nav_hire: "Hire me",
+    theme_toggle: "Toggle color theme",
+    hero_cta_cv: "Download CV",
+    exp_current: "Current",
+    edu_cert: "Certification",
+    contact_email_cta: "Send an email",
+    featured: "Featured"
   },
   ar: {
-    nav_home: "الرئيسية", nav_about: "نبذة عني", nav_services: "الخدمات", nav_experience: "الخبرة",
+    nav_about: "نبذة عني", nav_services: "الخدمات", nav_experience: "الخبرة",
     nav_skills: "المهارات", nav_projects: "المشاريع", nav_education: "التعليم", nav_contact: "تواصل",
     hero_available: "متاح للعمل",
     hero_eyebrow: "أهلاً، أنا",
@@ -285,7 +320,6 @@ const translations = {
         والماركت بليس والخدمات الفورية اللي بتتستخدم في تطبيقات الموبايل ولوحات التحكم.`,
     hero_cta_projects: "شوف المشاريع",
     hero_cta_contact: "تواصل معايا",
-    hero_cv_aria: "تحميل السيرة الذاتية",
     stat_projects: "مشروع منجز",
     stat_years: "سنين خبرة",
     stat_apps: "تطبيق موبايل مدعوم",
@@ -331,8 +365,17 @@ const translations = {
     contact_text: "متاح لفرص عمل Full-Stack / باك اند بـ Laravel وVue.js وأي تعاون مثير للاهتمام. تواصل معايا في أي وقت.",
     footer_copy: "©",
     footer_text: "محمد عصام. الموقع مبني بـ HTML وCSS وJavaScript خالص.",
-    view_project: "شوف المشروع",
-    lang_toggle_label: "English"
+    footer_ds: "نظام التصميم",
+    view_project: "الموقع",
+    view_shots: "شوف صور المشروع",
+    skip_link: "انتقل للمحتوى",
+    nav_hire: "اشتغل معايا",
+    theme_toggle: "تبديل الوضع الفاتح/الداكن",
+    hero_cta_cv: "حمّل السيرة الذاتية",
+    exp_current: "حاليًا",
+    edu_cert: "شهادة",
+    contact_email_cta: "ابعت إيميل",
+    featured: "مميز"
   }
 };
 
@@ -341,21 +384,32 @@ const rolesByLang = {
   ar: ["مهندس برمجيات Full-Stack", "مطوّر Laravel وVue.js", "مطوّر REST APIs", "مهندس أنظمة لحظية"]
 };
 
-let currentLang = localStorage.getItem("lang") || "en";
+
+// ---- Safe storage (private mode / blocked storage must not break the page) ----
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* ignore */ } }
+};
+
+const root = document.documentElement;
+let currentLang = store.get("lang") === "ar" ? "ar" : "en";
 let roleIndex = 0, charIndex = 0, deleting = false, typingTimer = null;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function t(key) { return translations[currentLang][key]; }
 
 function applyLanguage(lang) {
-  currentLang = lang;
-  localStorage.setItem("lang", lang);
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  currentLang = lang === "ar" ? "ar" : "en";
+  store.set("lang", currentLang);
+  root.lang = currentLang;
+  root.dir = currentLang === "ar" ? "rtl" : "ltr";
 
-  const dict = translations[lang];
-
+  const dict = translations[currentLang];
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
     if (dict[key] !== undefined) el.textContent = dict[key];
   });
+  // Only trusted, hard-coded strings from `translations` are injected here.
   document.querySelectorAll("[data-i18n-html]").forEach(el => {
     const key = el.getAttribute("data-i18n-html");
     if (dict[key] !== undefined) el.innerHTML = dict[key];
@@ -365,59 +419,105 @@ function applyLanguage(lang) {
     if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
   });
 
-  document.getElementById("langSelect").value = lang;
-
+  document.getElementById("langSelect").value = currentLang;
   renderProjects(currentActiveFilter);
-
-  roleIndex = 0; charIndex = 0; deleting = false;
-  if (typingTimer) clearTimeout(typingTimer);
-  document.getElementById("typedRole").textContent = "";
-  typeLoop();
+  restartTyping();
 }
+
+// ---- Theme ----
+const themeToggle = document.getElementById("themeToggle");
+function setTheme(theme) {
+  root.setAttribute("data-theme", theme);
+  store.set("theme", theme);
+}
+themeToggle.addEventListener("click", () => {
+  setTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
+});
+
+// ---- Icons used in rendered markup ----
+const ICON_IMAGES = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>';
+const ICON_EXTERNAL = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 
 // ---- Render projects + filters ----
 const projectsGrid = document.getElementById("projectsGrid");
 const filtersWrap = document.getElementById("projectFilters");
 let currentActiveFilter = "all";
 
+function buildProjectCard(p, featured) {
+  const card = document.createElement("article");
+  card.className = "card card-interactive project-card" + (featured ? " is-featured" : "");
+
+  const hasGallery = Array.isArray(p.images) && p.images.length > 0;
+  const cover = hasGallery
+    ? `<button type="button" class="project-cover" aria-label="${t("view_shots")}: ${p.title}">
+         <span class="mockup-frame">
+           <span class="mockup-chrome"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span></span>
+           <img src="${p.images[0].src}" alt="" loading="lazy" decoding="async" width="1366" height="854">
+         </span>
+         <span class="gallery-badge">${ICON_IMAGES}${p.images.length}</span>
+       </button>`
+    : `<div class="project-cover" aria-hidden="true">
+         <span class="mockup-frame">
+           <span class="mockup-chrome"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span></span>
+           <span class="project-cover-empty">${p.title}</span>
+         </span>
+       </div>`;
+
+  const link = p.link
+    ? `<a class="project-link" href="${p.link}" target="_blank" rel="noopener noreferrer">${t("view_project")}${ICON_EXTERNAL}</a>`
+    : "";
+
+  card.innerHTML = `
+    ${cover}
+    <div class="project-body">
+      ${featured ? `<span class="badge badge-accent">${t("featured")}</span>` : ""}
+      <div class="project-head"><h3>${p.title}</h3>${link}</div>
+      <p>${currentLang === "ar" ? p.descAr : p.descEn}</p>
+      <div class="project-tags">${p.tags.map(tag => `<span class="chip chip-sm">${tag}</span>`).join("")}</div>
+    </div>`;
+
+  if (hasGallery) {
+    card.querySelector(".project-cover").addEventListener("click", (e) => openLightbox(p.images, 0, e.currentTarget));
+  }
+  return card;
+}
+
 function renderProjects(filter) {
   currentActiveFilter = filter;
-  projectsGrid.innerHTML = "";
-  const filtered = filter === "all"
-    ? projects
-    : projects.filter(p => p.stack.includes(filter));
+  const filtered = filter === "all" ? projects : projects.filter(p => p.stack.includes(filter));
+  const fragment = document.createDocumentFragment();
+  filtered.forEach((p, i) => fragment.appendChild(buildProjectCard(p, filter === "all" && i === 0)));
+  projectsGrid.replaceChildren(fragment);
+}
 
-  filtered.forEach(p => {
-    const desc = currentLang === "ar" ? p.descAr : p.descEn;
-    const card = document.createElement("article");
-    card.className = "project-card";
+function buildFilters() {
+  const counts = {};
+  projects.forEach(p => p.stack.forEach(tag => { counts[tag] = (counts[tag] || 0) + 1; }));
+  const filterTags = ["Laravel", "Vue.js", "NestJS", "WebSockets", "Firebase", "MySQL"].filter(tag => counts[tag]);
 
-    const hasGallery = p.images && p.images.length > 0;
-    const galleryHtml = hasGallery
-      ? `<button type="button" class="project-cover" aria-label="${currentLang === "ar" ? "شوف صور المشروع" : "View project screenshots"}">
-           <span class="mockup-chrome mockup-chrome--mini">
-             <span class="mockup-dot red"></span>
-             <span class="mockup-dot yellow"></span>
-             <span class="mockup-dot green"></span>
-           </span>
-           <img src="${p.images[0].src}" alt="${p.title}" loading="lazy">
-           <span class="gallery-badge">🖼 ${p.images.length}</span>
-         </button>`
-      : "";
+  filterTags.forEach(tag => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-btn";
+    btn.dataset.filter = tag;
+    btn.setAttribute("aria-pressed", "false");
+    btn.textContent = tag;
+    const count = document.createElement("span");
+    count.className = "filter-count";
+    count.textContent = counts[tag];
+    btn.appendChild(count);
+    filtersWrap.appendChild(btn);
+  });
 
-    card.innerHTML = `
-      ${galleryHtml}
-      <h3>${p.title}</h3>
-      <p>${desc}</p>
-      <div class="project-tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
-      ${p.link ? `<a class="project-link" href="${p.link}" target="_blank" rel="noopener">${translations[currentLang].view_project}</a>` : ""}
-    `;
-
-    if (hasGallery) {
-      card.querySelector(".project-cover").addEventListener("click", () => openLightbox(p.images, 0));
-    }
-
-    projectsGrid.appendChild(card);
+  filtersWrap.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    filtersWrap.querySelectorAll(".filter-btn").forEach(b => {
+      const active = b === btn;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    renderProjects(btn.dataset.filter);
   });
 }
 
@@ -433,122 +533,127 @@ const lightboxUrl = document.getElementById("lightboxUrl");
 
 let galleryImages = [];
 let galleryIndex = 0;
+let lightboxOpener = null;
 
-function openLightbox(images, index) {
+function openLightbox(images, index, opener) {
   galleryImages = images;
   galleryIndex = index;
+  lightboxOpener = opener || null;
   updateLightbox();
   lightbox.classList.add("open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => lightboxClose.focus());
 }
 
 function updateLightbox() {
   const img = galleryImages[galleryIndex];
-  lightboxImg.src = img.src;
   const caption = currentLang === "ar" ? img.captionAr : img.captionEn;
+  lightboxImg.src = img.src;
   lightboxImg.alt = caption;
   lightboxCaption.textContent = caption;
   lightboxUrl.textContent = img.path || "";
   lightboxCounter.textContent = `${galleryIndex + 1} / ${galleryImages.length}`;
   lightboxImg.parentElement.scrollTop = 0;
   const multi = galleryImages.length > 1;
-  lightboxPrev.style.display = multi ? "flex" : "none";
-  lightboxNext.style.display = multi ? "flex" : "none";
+  lightboxPrev.hidden = !multi;
+  lightboxNext.hidden = !multi;
 }
 
 function closeLightbox() {
   lightbox.classList.remove("open");
   lightbox.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  if (lightboxOpener) lightboxOpener.focus();
 }
 
-function showPrevImage() {
-  galleryIndex = (galleryIndex - 1 + galleryImages.length) % galleryImages.length;
-  updateLightbox();
-}
-
-function showNextImage() {
-  galleryIndex = (galleryIndex + 1) % galleryImages.length;
+function stepImage(delta) {
+  galleryIndex = (galleryIndex + delta + galleryImages.length) % galleryImages.length;
   updateLightbox();
 }
 
 lightboxClose.addEventListener("click", closeLightbox);
-lightboxPrev.addEventListener("click", showPrevImage);
-lightboxNext.addEventListener("click", showNextImage);
+lightboxPrev.addEventListener("click", () => stepImage(-1));
+lightboxNext.addEventListener("click", () => stepImage(1));
 lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
 document.addEventListener("keydown", (e) => {
   if (!lightbox.classList.contains("open")) return;
   if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowLeft") showPrevImage();
-  if (e.key === "ArrowRight") showNextImage();
+  if (e.key === "ArrowLeft") stepImage(-1);
+  if (e.key === "ArrowRight") stepImage(1);
+  if (e.key === "Tab") {
+    // Keep focus inside the dialog
+    const focusables = [...lightbox.querySelectorAll("button:not([hidden])")];
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
 });
-
-function buildFilters() {
-  const tagSet = new Set();
-  projects.forEach(p => p.stack.forEach(t => tagSet.add(t)));
-  const commonTags = ["Laravel", "Vue.js", "WebSockets", "Firebase", "MySQL"].filter(t => tagSet.has(t));
-
-  commonTags.forEach(tag => {
-    const btn = document.createElement("button");
-    btn.className = "filter-btn";
-    btn.dataset.filter = tag;
-    btn.textContent = tag;
-    filtersWrap.appendChild(btn);
-  });
-
-  filtersWrap.addEventListener("click", (e) => {
-    const btn = e.target.closest(".filter-btn");
-    if (!btn) return;
-    filtersWrap.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderProjects(btn.dataset.filter);
-  });
-}
-
-buildFilters();
 
 // ---- Language dropdown ----
-document.getElementById("langSelect").addEventListener("change", (e) => {
-  applyLanguage(e.target.value);
-});
+document.getElementById("langSelect").addEventListener("change", (e) => applyLanguage(e.target.value));
 
 // ---- Mobile nav toggle ----
 const navToggle = document.getElementById("navToggle");
 const navLinks = document.getElementById("navLinks");
-navToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
-navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+function setNavOpen(open) {
+  navLinks.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+}
+navToggle.addEventListener("click", () => setNavOpen(!navLinks.classList.contains("open")));
+navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setNavOpen(false)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNavOpen(false); });
 
-// ---- Active nav link on scroll ----
+// ---- Scroll-driven UI (single rAF-throttled passive listener) ----
+const navWrap = document.querySelector(".nav-wrap");
+const backToTop = document.getElementById("backToTop");
 const sections = document.querySelectorAll("main section[id]");
 const navAnchors = document.querySelectorAll(".nav-links a");
+let scrollTicking = false;
 
-function setActiveNav() {
-  let current = sections[0].id;
-  const scrollPos = window.scrollY + 120;
-  sections.forEach(sec => {
-    if (scrollPos >= sec.offsetTop) current = sec.id;
-  });
-  navAnchors.forEach(a => {
-    a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
-  });
+function onScrollFrame() {
+  const y = window.scrollY;
+  navWrap.classList.toggle("scrolled", y > 8);
+  backToTop.classList.toggle("visible", y > 600);
+
+  let current = "";
+  const probe = y + 140;
+  sections.forEach(sec => { if (probe >= sec.offsetTop) current = sec.id; });
+  navAnchors.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${current}`));
+  scrollTicking = false;
 }
-window.addEventListener("scroll", setActiveNav);
-setActiveNav();
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScrollFrame); }
+}, { passive: true });
+
+backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" }));
 
 // ---- Scroll reveal ----
 const revealEls = document.querySelectorAll(".reveal");
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("in-view");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15 });
-revealEls.forEach(el => observer.observe(el));
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  revealEls.forEach(el => observer.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add("in-view"));
+}
 
 // ---- Typing effect for role ----
+function restartTyping() {
+  roleIndex = 0; charIndex = 0; deleting = false;
+  if (typingTimer) clearTimeout(typingTimer);
+  const typedEl = document.getElementById("typedRole");
+  if (prefersReducedMotion) { typedEl.textContent = rolesByLang[currentLang][0]; return; }
+  typedEl.textContent = "";
+  typeLoop();
+}
+
 function typeLoop() {
   const roles = rolesByLang[currentLang];
   const current = roles[roleIndex];
@@ -558,7 +663,7 @@ function typeLoop() {
     typedEl.textContent = current.slice(0, charIndex);
     if (charIndex === current.length) {
       deleting = true;
-      typingTimer = setTimeout(typeLoop, 1400);
+      typingTimer = setTimeout(typeLoop, 1600);
       return;
     }
   } else {
@@ -569,18 +674,13 @@ function typeLoop() {
       roleIndex = (roleIndex + 1) % roles.length;
     }
   }
-  typingTimer = setTimeout(typeLoop, deleting ? 40 : 70);
+  typingTimer = setTimeout(typeLoop, deleting ? 35 : 65);
 }
-
-// ---- Back to top ----
-const backToTop = document.getElementById("backToTop");
-window.addEventListener("scroll", () => {
-  backToTop.classList.toggle("visible", window.scrollY > 400);
-});
-backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
 // ---- Footer year ----
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // ---- Init ----
+buildFilters();
 applyLanguage(currentLang);
+onScrollFrame();
