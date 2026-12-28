@@ -516,6 +516,15 @@ strong { color: var(--color-fg); font-weight: var(--weight-semibold); }
 .project-link:hover { color: var(--color-accent-text); }
 .project-link .icon { width: 15px; height: 15px; }
 
+.project-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  margin-top: var(--space-3); padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.project-actions .btn .icon { width: 15px; height: 15px; }
+.project-actions .btn .mono { opacity: 0.6; font-size: var(--text-xs); }
+.project-status { font-size: var(--text-xs); color: var(--color-fg-subtle); }
+
 /* Featured (first) project spans full width */
 .project-card.is-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; align-items: stretch; }
 .project-card.is-featured .project-cover { display: flex; align-items: flex-end; }

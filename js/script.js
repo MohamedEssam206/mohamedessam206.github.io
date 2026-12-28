@@ -21,7 +21,17 @@ const projects = [
     stack: ["Laravel", "Vue.js", "WebSockets", "Firebase", "MySQL"],
     descEn: "Airbnb-style holiday-rental platform for Saudi Arabia (chalets, villas, farms, apartments) with a guest app, a host app, a public multilingual website and an Inertia/Vue 3 + TypeScript admin dashboard — all on one Laravel 13 backend of 40 modules (Controller → Service → Repository). Versioned REST API with per-app Sanctum abilities, real-time chat over Reverb, MyFatoorah payments with signed webhooks, refunds and auto-reconciliation, host wallets and payouts, ZATCA-style tax invoices with QR, hardened SMS OTP, FCM push, RBAC with audit log, and 150+ PHPUnit + Playwright tests.",
     descAr: "منصة حجز إقامات سياحية في السعودية بأسلوب Airbnb (شاليهات، فلل، استراحات، مزارع، شقق) فيها تطبيق للضيف وتطبيق للمضيف وموقع عام متعدد اللغات ولوحة تحكم أدمن بـ Inertia وVue 3 وTypeScript — وكلهم على باك إند Laravel 13 واحد فيه 40 موديول (Controller ← Service ← Repository). REST API بإصدارات وصلاحيات Sanctum منفصلة لكل تطبيق، شات لحظي عبر Reverb، مدفوعات MyFatoorah بـ webhooks موقّعة واسترداد ومطابقة تلقائية، محافظ وتحويلات للمضيفين، فواتير ضريبية بـ QR، OTP محمي ضد الإساءة، إشعارات FCM، صلاحيات RBAC مع سجل تدقيق، وأكتر من 150 اختبار PHPUnit وPlaywright.",
-    link: null
+    link: null,
+    statusEn: "Launching soon",
+    statusAr: "قريبًا",
+    images: [
+      { src: "assets/projects/keygo/landing.jpg", captionEn: "Public website — homepage (full page)", captionAr: "الموقع العام — الصفحة الرئيسية (كاملة)", path: "key-go.com/ar" },
+      { src: "assets/projects/keygo/dashboard.jpg", captionEn: "Admin dashboard — money & bookings analytics", captionAr: "لوحة تحكم الأدمن — تحليلات الحجوزات والإيرادات", path: "key-go.com/admin/home" },
+      { src: "assets/projects/keygo/properties.jpg", captionEn: "Property moderation with licence status", captionAr: "مراجعة العقارات وحالة التراخيص", path: "key-go.com/admin/property" },
+      { src: "assets/projects/keygo/fee-simulator.jpg", captionEn: "Price simulator — guest total, host payout, platform share", captionAr: "محاكي الأسعار — إجمالي الضيف ومستحقات المضيف وحصة المنصة", path: "key-go.com/admin/fee-setting/simulator" },
+      { src: "assets/projects/keygo/properties-public.jpg", captionEn: "Property search on the website", captionAr: "البحث عن العقارات في الموقع", path: "key-go.com/ar/properties" },
+      { src: "assets/projects/keygo/login.jpg", captionEn: "Admin sign-in", captionAr: "تسجيل دخول الأدمن", path: "key-go.com/admin/login" }
+    ]
   },
   {
     title: "Qersh ERP",
@@ -298,7 +308,9 @@ const translations = {
     footer_copy: "©",
     footer_text: "Mohamed Essam. Built with HTML, CSS & vanilla JS.",
     footer_ds: "Design system",
-    view_project: "Live site",
+    view_project: "View live site",
+    view_gallery: "Screenshots",
+    private_project: "Private / not public yet",
     view_shots: "View project screenshots",
     skip_link: "Skip to content",
     nav_hire: "Hire me",
@@ -366,7 +378,9 @@ const translations = {
     footer_copy: "©",
     footer_text: "محمد عصام. الموقع مبني بـ HTML وCSS وJavaScript خالص.",
     footer_ds: "نظام التصميم",
-    view_project: "الموقع",
+    view_project: "شوف الموقع",
+    view_gallery: "الصور",
+    private_project: "مشروع خاص / لسه مش متاح للعامة",
     view_shots: "شوف صور المشروع",
     skip_link: "انتقل للمحتوى",
     nav_hire: "اشتغل معايا",
@@ -463,21 +477,25 @@ function buildProjectCard(p, featured) {
          </span>
        </div>`;
 
-  const link = p.link
-    ? `<a class="project-link" href="${p.link}" target="_blank" rel="noopener noreferrer">${t("view_project")}${ICON_EXTERNAL}</a>`
-    : "";
+  const actions = [
+    p.link ? `<a class="btn btn-primary btn-sm" href="${p.link}" target="_blank" rel="noopener noreferrer">${t("view_project")}${ICON_EXTERNAL}</a>` : "",
+    hasGallery ? `<button type="button" class="btn btn-secondary btn-sm project-shots">${ICON_IMAGES}${t("view_gallery")} <span class="mono">${p.images.length}</span></button>` : "",
+    !p.link ? `<span class="project-status">${(currentLang === "ar" ? p.statusAr : p.statusEn) || t("private_project")}</span>` : ""
+  ].join("");
 
   card.innerHTML = `
     ${cover}
     <div class="project-body">
       ${featured ? `<span class="badge badge-accent">${t("featured")}</span>` : ""}
-      <div class="project-head"><h3>${p.title}</h3>${link}</div>
+      <h3>${p.title}</h3>
       <p>${currentLang === "ar" ? p.descAr : p.descEn}</p>
       <div class="project-tags">${p.tags.map(tag => `<span class="chip chip-sm">${tag}</span>`).join("")}</div>
+      <div class="project-actions">${actions}</div>
     </div>`;
 
   if (hasGallery) {
-    card.querySelector(".project-cover").addEventListener("click", (e) => openLightbox(p.images, 0, e.currentTarget));
+    card.querySelectorAll(".project-cover, .project-shots").forEach(el =>
+      el.addEventListener("click", (e) => openLightbox(p.images, 0, e.currentTarget)));
   }
   return card;
 }

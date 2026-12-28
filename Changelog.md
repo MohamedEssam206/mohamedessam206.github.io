@@ -21,3 +21,5 @@
 
 ### Fix
 * Versioned the CSS and JS links (`?v=2`) so browsers don't combine the new HTML with a cached old stylesheet after a deploy.
+* KeyGo now has 6 real screenshots (public website and admin dashboard, captured from a local demo database).
+* Each project card ends with clear "View live site" and "Screenshots" buttons; projects without a public link show their status.
