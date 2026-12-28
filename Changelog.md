@@ -18,3 +18,6 @@
 
 ### Fix
 * `localStorage` failures (private mode) no longer break the page.
+
+### Fix
+* Versioned the CSS and JS links (`?v=2`) so browsers don't combine the new HTML with a cached old stylesheet after a deploy.
